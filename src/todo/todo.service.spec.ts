@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 
-import { TodoService } from './todo.service';
+import { TodoService } from '@/todo/todo.service';
 
 describe('TodoService', () => {
   let service: TodoService;

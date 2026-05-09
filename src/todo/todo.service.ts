@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import { of } from 'rxjs';
 
-import { CreateTodoDto } from './dto/create-todo.dto';
-import { UpdateTodoDto } from './dto/update-todo.dto';
+import { PaginationDto } from '@/common/dto/pagination.dto';
+import { CreateTodoDto } from '@/todo/dto/create-todo.dto';
+import { ListTodoBodyDto } from '@/todo/dto/list-todo-body.dto';
+import { UpdateTodoStatusDto } from '@/todo/dto/update-todo-status.dto';
+import { UpdateTodoDto } from '@/todo/dto/update-todo.dto';
 
 @Injectable()
 export class TodoService {
@@ -9,19 +13,26 @@ export class TodoService {
     return `This action adds new todo: ${JSON.stringify(createTodoDto)}`;
   }
 
-  findAll() {
-    return `This action returns all todo`;
-  }
-
-  findOne(id: number) {
-    return `This action returns a #${id} todo`;
-  }
-
   update(id: number, updateTodoDto: UpdateTodoDto) {
     return `This action updates a #${id} todo with ${JSON.stringify(updateTodoDto)}`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} todo`;
+  delete(id: number) {
+    return `This action deletes a #${id} todo`;
+  }
+
+  updateStatus(id: number, updateTodoStatusDto: UpdateTodoStatusDto) {
+    return `This action updates status of #${id} todo to ${updateTodoStatusDto.status}`;
+  }
+
+  list(params: PaginationDto & Partial<ListTodoBodyDto>) {
+    return of(
+      Array.from({ length: params.pageSize }, (_, i) => ({
+        id: i,
+        title: `title${i}`,
+        description: `description${i}`,
+        status: i % 2 ? 'active' : 'inactive',
+      })),
+    );
   }
 }
