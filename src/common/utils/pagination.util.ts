@@ -15,7 +15,7 @@ export function toList<T>(
   return {
     list,
     total,
-    pageNum: pagination.pageNum,
-    pageSize: pagination.pageSize,
+    pageNum: pagination?.pageNum ?? 1,
+    pageSize: pagination?.pageSize ?? 10,
   };
 }
