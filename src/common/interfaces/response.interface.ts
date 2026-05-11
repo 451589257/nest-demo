@@ -8,6 +8,6 @@ export interface Response<T = unknown> {
 export interface ListResponse<T = unknown> {
   list: T[];
   total: number;
-  page?: number;
+  pageNum?: number;
   pageSize?: number;
 }
