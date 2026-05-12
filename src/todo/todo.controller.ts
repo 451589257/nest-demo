@@ -23,7 +23,7 @@ export class TodoController {
   @ApiOperation({ summary: '更新待办' })
   @Post('update/:id')
   update(
-    @Param('id', new CustomParseIntPipe()) id: number,
+    @Param('id', CustomParseIntPipe) id: number,
     @Body() updateTodoDto: UpdateTodoDto,
   ) {
     return this.todoService.update(id, updateTodoDto);
@@ -31,14 +31,14 @@ export class TodoController {
 
   @ApiOperation({ summary: '删除待办' })
   @Post('delete/:id')
-  delete(@Param('id', new CustomParseIntPipe()) id: number) {
+  delete(@Param('id', CustomParseIntPipe) id: number) {
     return this.todoService.delete(id);
   }
 
   @ApiOperation({ summary: '更新待办状态' })
   @Post('updateStatus/:id')
   updateStatus(
-    @Param('id', new CustomParseIntPipe()) id: number,
+    @Param('id', CustomParseIntPipe) id: number,
     @Body() updateTodoStatusDto: UpdateTodoStatusDto,
   ) {
     return this.todoService.updateStatus(id, updateTodoStatusDto);
