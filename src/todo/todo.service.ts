@@ -58,7 +58,7 @@ export class TodoService {
         where,
         skip: (pageNum - 1) * pageSize,
         take: pageSize,
-        orderBy: { id: 'desc' },
+        orderBy: { updateTime: 'desc' },
       }),
       this.prisma.todo.count({ where }),
     ]);

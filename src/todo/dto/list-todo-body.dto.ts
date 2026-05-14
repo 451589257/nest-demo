@@ -1,6 +1,5 @@
+import { TodoStatus } from '@prisma/client';
 import { IsEnum, IsOptional, IsString } from 'class-validator';
-
-import { TodoStatus } from '@/todo/entities/todo.entity';
 
 export class ListTodoBodyDto {
   /** 标题（模糊匹配） */

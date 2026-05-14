@@ -1,6 +1,5 @@
+import { TodoStatus } from '@prisma/client';
 import { IsEnum, IsNotEmpty } from 'class-validator';
-
-import { TodoStatus } from '@/todo/entities/todo.entity';
 
 export class UpdateTodoStatusDto {
   /** 状态：PENDING、ACTIVE 或 DONE */
